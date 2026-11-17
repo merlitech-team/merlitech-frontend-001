@@ -1,0 +1,113 @@
+.paymentPage {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.paymentCard,
+.complaintCard {
+  background: white;
+  border: 1px solid #eaecf0;
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.paymentCard h2,
+.complaintCard h3 {
+  margin-top: 0;
+  color: #101828;
+}
+
+.detailRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid #f2f4f7;
+}
+
+.detailRow span {
+  color: #667085;
+}
+
+.detailRow strong {
+  color: #101828;
+}
+
+.totalRow {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: #eff8ff;
+  color: #155eef;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.emailBtn,
+.whatsappBtn {
+  flex: 1;
+  border: none;
+  border-radius: 10px;
+  padding: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.emailBtn {
+  background: #155eef;
+  color: white;
+}
+
+.emailBtn:hover {
+  background: #004eeb;
+}
+
+.whatsappBtn {
+  background: #12b76a;
+  color: white;
+}
+
+.whatsappBtn:hover {
+  background: #039855;
+}
+
+.complaintCard textarea {
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  border: 1px solid #d0d5dd;
+  border-radius: 10px;
+  padding: 0.9rem;
+  box-sizing: border-box;
+}
+
+.complaintCard textarea:focus {
+  outline: none;
+  border-color: #155eef;
+}
+
+.loading {
+  padding: 2rem;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .detailRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}

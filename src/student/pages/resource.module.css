@@ -1,0 +1,88 @@
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.cardHeader h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #101828;
+}
+
+.syncText {
+  color: #667085;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.tableScroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.cleanTable {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.cleanTable th {
+  text-align: left;
+  padding: 0.85rem 1rem;
+
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  color: #667085;
+
+  border-bottom: 1px solid #eaecf0;
+}
+
+.cleanTable td {
+  padding: 1rem;
+  border-bottom: 1px solid #eaecf0;
+
+  color: #344054;
+  font-size: 0.9rem;
+}
+
+.cleanTable tr:last-child td {
+  border-bottom: none;
+}
+
+.primaryText {
+  font-weight: 600;
+  color: #101828;
+}
+
+.resourceLink {
+  color: #155eef;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.resourceLink:hover {
+  color: #004eeb;
+  text-decoration: underline;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 2rem;
+  color: #667085;
+}
+
+@media (max-width: 768px) {
+  .cardHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cleanTable th,
+  .cleanTable td {
+    padding: 0.75rem;
+  }
+}

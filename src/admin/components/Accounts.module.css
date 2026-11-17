@@ -1,0 +1,89 @@
+.wrapper {
+  max-width: 420px;
+  margin: 0.5rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.balanceBox {
+  background-color: #eff4ff;
+  border: 1px solid #b2ccff;
+  border-radius: 14px;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #155eef;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.balanceAmount {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #101828;
+  margin-top: 0.35rem;
+}
+
+.actionForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.amountInput {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid #d0d5dd;
+  border-radius: 10px;
+  font-size: 1rem;
+  color: #101828;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.amountInput:focus {
+  border-color: #155eef;
+}
+
+.btnRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.btnDeposit {
+  background-color: #155eef;
+  color: #ffffff;
+  border: none;
+  padding: 0.8rem 1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btnDeposit:hover {
+  background-color: #004eeb;
+}
+
+.btnWithdraw {
+  background-color: #fef3f2;
+  color: #d92d20;
+  border: 1px solid #fecdca;
+  padding: 0.8rem 1rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btnWithdraw:hover {
+  background-color: #fee4e2;
+}

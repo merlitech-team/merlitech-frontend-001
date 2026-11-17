@@ -1,0 +1,318 @@
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
+}
+
+.cardHeader h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #101828;
+}
+
+.syncBadge {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #667085;
+}
+
+.tableScroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.cleanTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cleanTable th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #667085;
+  letter-spacing: 0.04em;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #eaecf0;
+}
+
+.cleanTable td {
+  padding: 1rem;
+  border-bottom: 1px solid #eaecf0;
+  vertical-align: middle;
+}
+
+.cleanTable tr:last-child td {
+  border-bottom: none;
+}
+
+.primaryText {
+  font-weight: 600;
+  color: #101828;
+  font-size: 0.95rem;
+}
+
+.subText {
+  font-size: 0.8rem;
+  color: #667085;
+  margin-top: 0.2rem;
+  max-width: 320px;
+}
+
+.codeBadge {
+  display: inline-block;
+  background-color: #eff4ff;
+  color: #155eef;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* Table Row Actions Wrapper */
+.actionGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btnPrimary {
+  background-color: #155eef;
+  color: #ffffff;
+  border: none;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btnPrimary:hover {
+  background-color: #004eeb;
+}
+
+.btnPrimary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btnSecondary {
+  background-color: #f2f4f7;
+  color: #344054;
+  border: none;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btnSecondary:hover {
+  background-color: #e4e7ec;
+}
+
+/* Compact Button for Table Actions (Matches .btnDelete sizing) */
+.btnViewStudents {
+  background-color: #eff4ff;
+  color: #155eef;
+  border: none;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.btnViewStudents:hover {
+  background-color: #d1e0ff;
+}
+
+.btnDelete {
+  background-color: #fef3f2;
+  color: #d92d20;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btnDelete:hover {
+  background-color: #fee4e2;
+}
+
+/* Modal Dialog Overlay (Displays on top) */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(16, 24, 40, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 999;
+}
+
+.modalBox {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 25px -5px rgba(16, 24, 40, 0.15);
+  animation: popIn 0.15s ease-out;
+}
+
+/* Wider Modifier for Students Modal */
+.modalBoxWide {
+  max-width: 540px;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #eaecf0;
+}
+
+.modalHeader h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #101828;
+  margin: 0;
+}
+
+.modalSubtitle {
+  display: block;
+  font-size: 0.8rem;
+  color: #667085;
+  margin-top: 0.2rem;
+}
+
+.closeBtn {
+  background: #f2f4f7;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 0.95rem;
+  color: #667085;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.closeBtn:hover {
+  background: #e4e7ec;
+  color: #101828;
+}
+
+/* Scrollable Container for Enrolled Students */
+.studentListScroll {
+  max-height: 340px;
+  overflow-y: auto;
+  border-bottom: 1px solid #eaecf0;
+  margin-bottom: 1rem;
+}
+
+.studentListScroll .cleanTable th {
+  position: sticky;
+  top: 0;
+  background-color: #ffffff;
+  z-index: 1;
+}
+
+.studentListScroll .cleanTable td {
+  padding: 0.75rem 1rem;
+}
+
+/* Custom Thin Scrollbar */
+.studentListScroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.studentListScroll::-webkit-scrollbar-track {
+  background: #f9fafb;
+  border-radius: 999px;
+}
+
+.studentListScroll::-webkit-scrollbar-thumb {
+  background: #d0d5dd;
+  border-radius: 999px;
+}
+
+.studentListScroll::-webkit-scrollbar-thumb:hover {
+  background: #98a2b3;
+}
+
+.emptyStateText {
+  text-align: center;
+  color: #667085;
+  font-size: 0.9rem;
+  padding: 2rem 1rem;
+  margin: 0;
+}
+
+.modalForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.formGroup label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #344054;
+}
+
+.formGroup input,
+.formGroup textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid #d0d5dd;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  color: #101828;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+  border-color: #155eef;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}

@@ -1,0 +1,307 @@
+.container {
+  width: 100%;
+  color: #1e293b;
+}
+
+
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  gap: 1rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #155eef;
+}
+
+.subtitle {
+  margin-top: 0.4rem;
+  color: #667085;
+  font-size: 0.95rem;
+}
+
+.topBadge {
+  background: #eef4ff;
+  color: #155eef;
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ==========================
+   SECTIONS
+========================== */
+
+.section {
+  margin-bottom: 2rem;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.availableTitleRow {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.countBadge {
+  background: #f2f4f7;
+  color: #475467;
+  padding: .2rem .6rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.recommendationText {
+  color: #667085;
+  font-size: .85rem;
+}
+
+/* ==========================
+   MY COURSES
+========================== */
+
+.myCoursesList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(260px,1fr));
+  gap: 1rem;
+}
+
+.myCourseCard {
+  background: white;
+  border: 1px solid #eaecf0;
+  border-radius: 16px;
+  padding: 1rem;
+  transition: .2s ease;
+}
+
+.myCourseCard:hover {
+  border-color: #b2ccff;
+  transform: translateY(-2px);
+}
+
+.myCourseMainRow {
+  display: flex;
+  align-items: center;
+}
+
+.myCourseDetails {
+  flex: 1;
+}
+
+.titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+
+.titleRow h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.enrolledTag {
+  background: #ecfdf3;
+  color: #027a48;
+  border-radius: 6px;
+  padding: .25rem .6rem;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+/* ==========================
+   AVAILABLE COURSES
+========================== */
+
+.availableGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(300px,1fr));
+  gap: 1rem;
+}
+
+.availableCard {
+  background: white;
+  border: 1px solid #eaecf0;
+  border-radius: 16px;
+  padding: 1.25rem;
+
+  display: flex;
+  flex-direction: column;
+
+  transition: .2s ease;
+}
+
+.availableCard:hover {
+  border-color: #155eef;
+  box-shadow: 0 6px 16px rgba(21,94,239,.08);
+}
+
+.availableCard h3 {
+  margin: 0 0 .75rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.courseDesc {
+  color: #667085;
+  line-height: 1.5;
+  font-size: .9rem;
+  flex: 1;
+}
+
+/* ==========================
+   FOOTER ACTIONS
+========================== */
+
+.cardFooter {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f2f4f7;
+}
+
+.enrollBtn {
+  width: 100%;
+  background: #155eef;
+  color: white;
+
+  border: none;
+  border-radius: 10px;
+
+  padding: .75rem 1rem;
+
+  font-size: .9rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: .2s ease;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+}
+
+.enrollBtn:hover:not(:disabled) {
+  background: #004eea;
+}
+
+.enrollBtn:disabled {
+  opacity: .75;
+  cursor: not-allowed;
+}
+
+.enrollingState {
+  background: #155eef;
+}
+
+/* ==========================
+   SPINNER
+========================== */
+
+.spinner {
+  width: 16px;
+  height: 16px;
+
+  border: 2px solid rgba(255,255,255,.35);
+  border-top-color: white;
+
+  border-radius: 50%;
+
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================
+   STUDENT TIP
+========================== */
+
+.studentTipBox {
+  margin-top: 1rem;
+
+  background: #eef4ff;
+  border: 1px solid #c7d7fe;
+
+  border-radius: 16px;
+  padding: 1rem;
+
+  display: flex;
+  gap: .75rem;
+  align-items: flex-start;
+}
+
+.tipIcon {
+  font-size: 1.3rem;
+}
+
+.studentTipBox strong {
+  display: block;
+  color: #155eef;
+  margin-bottom: .25rem;
+}
+
+.studentTipBox p {
+  margin: 0;
+  color: #475467;
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media (max-width: 768px) {
+
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .topBadge {
+    align-self: flex-start;
+  }
+
+  .myCoursesList {
+    grid-template-columns: 1fr;
+  }
+
+  .availableGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .sectionHeader {
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+}

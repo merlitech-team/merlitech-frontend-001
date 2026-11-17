@@ -1,0 +1,227 @@
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
+}
+
+.cardHeader h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #101828;
+}
+
+.tableScroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.cleanTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cleanTable th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #667085;
+  letter-spacing: 0.04em;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #eaecf0;
+}
+
+.cleanTable td {
+  padding: 1rem;
+  border-bottom: 1px solid #eaecf0;
+  vertical-align: middle;
+}
+
+.cleanTable tr:last-child td {
+  border-bottom: none;
+}
+
+.primaryText {
+  font-weight: 600;
+  color: #101828;
+  font-size: 0.95rem;
+}
+
+.pillLight {
+  display: inline-block;
+  background-color: #eff4ff;
+  color: #155eef;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.btnGroup {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btnPrimary {
+  background-color: #155eef;
+  color: #ffffff;
+  border: none;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btnPrimary:hover {
+  background-color: #004eeb;
+}
+
+.btnAction {
+  background-color: #eff4ff;
+  color: #155eef;
+  border: 1px solid #b2ccff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btnDelete {
+  background-color: #fef3f2;
+  color: #d92d20;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+/* Modal Overlay */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 24, 40, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+/* Modal Container */
+.modalBox {
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow:
+    0 8px 24px rgba(16, 24, 40, 0.12),
+    0 2px 8px rgba(16, 24, 40, 0.06);
+  animation: fadeIn 0.2s ease;
+}
+
+.modalBox h4 {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #101828;
+}
+
+/* Inputs */
+.modalBox input[type='text'],
+.modalBox select {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid #d0d5dd;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  outline: none;
+  transition: 0.2s;
+  background: #fff;
+}
+
+.modalBox input[type='text']:focus,
+.modalBox select:focus {
+  border-color: #155eef;
+  box-shadow: 0 0 0 4px rgba(21, 94, 239, 0.12);
+}
+
+/* Member List */
+.memberList {
+  border: 1px solid #eaecf0;
+  border-radius: 12px;
+  padding: 0.75rem;
+  max-height: 180px;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+  background: #fafafa;
+}
+
+.memberList p {
+  margin-top: 0;
+  font-weight: 600;
+  color: #344054;
+}
+
+.memberList label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.memberList label:hover {
+  background: #eff4ff;
+}
+
+.memberList input[type='checkbox'] {
+  accent-color: #155eef;
+  cursor: pointer;
+}
+
+/* Modal button row */
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .modalBox {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+
+  .modalActions {
+    flex-direction: column;
+  }
+
+  .modalActions button {
+    width: 100%;
+  }
+}

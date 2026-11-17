@@ -1,0 +1,82 @@
+.taskCard {
+  background: #fff;
+  border: 1px solid #eaecf0;
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(16,24,40,.08);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.cardHeader h3 {
+  margin: 0;
+  color: #101828;
+  font-size: 1.4rem;
+}
+
+.syncText {
+  color: #667085;
+  font-size: .85rem;
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.cleanTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cleanTable th {
+  text-align: left;
+  padding: 1rem;
+  color: #667085;
+  font-size: .75rem;
+  border-bottom: 1px solid #eaecf0;
+}
+
+.cleanTable td {
+  padding: 1rem;
+  border-bottom: 1px solid #eaecf0;
+}
+
+.cleanTable tbody tr:hover {
+  background: #f9fafb;
+}
+
+.primaryText {
+  font-weight: 600;
+  color: #101828;
+}
+
+.pdfLink {
+  color: #155eef;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.pdfLink:hover {
+  text-decoration: underline;
+}
+
+.targetBadge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 600;
+  background: #ecfdf3;
+  color: #027a48;
+}
+
+.emptyState {
+  text-align: center;
+  color: #667085;
+  padding: 2rem;
+}

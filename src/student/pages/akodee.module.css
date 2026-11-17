@@ -1,0 +1,113 @@
+.heroBanner {
+  position: relative;
+  min-height: 75vh;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.5rem;
+  color: #ffffff;
+
+  /* Replace with your own local image path if desired */
+  background-image: url('https://unsplash.com');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.bannerOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 24, 40, 0.72),
+    rgba(21, 94, 239, 0.52)
+  );
+  z-index: 1;
+}
+
+.bannerContent {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.clubBadge {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  backdrop-filter: blur(4px);
+}
+
+.bannerContent h1 {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  margin: 0;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+.inspirationText {
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  line-height: 1.7;
+  color: #f2f4f7;
+  max-width: 650px;
+  margin: 0;
+}
+
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #d1e9ff;
+}
+
+.joinBtn {
+  margin-top: 0.5rem;
+  background-color: #155eef;
+  color: #ffffff;
+  border: none;
+  padding: 0.95rem 2.4rem;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(21, 94, 239, 0.4);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.joinBtn:hover {
+  background-color: #004eeb;
+  transform: translateY(-2px);
+}
+
+.joinBtn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  .heroBanner {
+    padding: 1.5rem;
+    min-height: 65vh;
+  }
+
+  .joinBtn {
+    width: 100%;
+    max-width: 280px;
+  }
+}

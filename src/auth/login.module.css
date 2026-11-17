@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Page & Container Layout (Zero Scrollbars, Locked Edges)
+   ========================================================================== */
+
+.pageContainer {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    padding: 1rem;
+    overflow: hidden;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #0b1329;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.wholeForm {
+    width: 100%;
+    max-width: 420px;
+    flex-shrink: 0;
+    background-color: #ffffff;
+    box-shadow: 0 10px 30px rgba(29, 78, 216, 0.25);
+    border-radius: 12px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.formContainer {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 1.75rem 2rem;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Typography & Headers (Corporate Blue Tone Hierarchy)
+   ========================================================================== */
+
+.heading1 {
+    font-weight: 700;
+    font-size: 1.65rem;
+    color: #1e3a8a;
+    text-align: center;
+    margin: 0 0 0.25em 0;
+    letter-spacing: -0.025em;
+}
+
+.heading2 {
+    font-weight: 400;
+    font-size: 0.92rem;
+    color: #60a5fa;
+    text-align: center;
+    margin: 0 0 1.25em 0;
+}
+
+/* ==========================================================================
+   Interactive Fields & Inputs
+   ========================================================================== */
+
+.labels {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: #1d4ed8;
+    margin-bottom: 0.35em;
+}
+
+.inputs {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 0.95rem;
+    margin-bottom: 1em;
+    padding: 0.65em 0.85em;
+    border-radius: 6px;
+    color: #1e3a8a;
+    border: 1px solid #bfdbfe;
+    background-color: #f8fafc;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inputs:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+.inputs::placeholder {
+    color: #93c5fd;
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Buttons & Links
+   ========================================================================== */
+
+.submitbtn {
+    width: 100%;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 0.25rem;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.submitbtn:hover {
+    background-color: #1d4ed8;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+}
+
+.submitbtn:active {
+    background-color: #1e40af;
+}
+
+.signUpText {
+    text-align: center;
+    font-size: 0.88rem;
+    color: #475569;
+    margin: 1.15rem 0 0 0;
+}
+
+.link {
+    color: #2563eb;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.link:hover {
+    color: #1e3a8a;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Mobile Adjustments
+   ========================================================================== */
+
+@media (max-width: 480px) {
+    .formContainer {
+        padding: 1.4rem 1.25rem;
+    }
+
+    .heading1 {
+        font-size: 1.45rem;
+    }
+}

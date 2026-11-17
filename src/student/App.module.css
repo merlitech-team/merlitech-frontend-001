@@ -1,0 +1,623 @@
+/* ===========================
+   UNPAID LOCK BANNER OVERLAY
+=========================== */
+
+.paymentLockOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.paymentBannerBox {
+  background: #ffffff;
+  border: 1px solid #dbe6fe;
+  border-top: 5px solid #155eef;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.75rem;
+  box-shadow:
+    0 24px 48px rgba(15, 23, 42, 0.28),
+    0 8px 20px rgba(21, 94, 239, 0.16);
+}
+
+.paymentBannerHeader {
+  text-align: center;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e8effd;
+}
+
+.lockBadge {
+  display: inline-block;
+  background: #eff4ff;
+  color: #155eef;
+  border: 1px solid #b2ccff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 0.6rem;
+}
+
+.paymentBannerHeader h2 {
+  margin: 0 0 0.35rem 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.paymentBannerHeader p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #475467;
+}
+
+
+.appShell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #eef4ff 0%, #f5f8ff 100%);
+  color: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Inter", "Segoe UI", Roboto, sans-serif;
+}
+
+/* ===========================
+   SIDEBAR
+=========================== */
+
+.leftSidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100vh;
+  background: #ffffff;
+  border-right: 1px solid #dbe6fe;
+  box-shadow: 4px 0 24px rgba(21, 94, 239, 0.04);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+}
+
+.sidebarHeader {
+  padding: 1.5rem;
+  border-bottom: 1px solid #e8effd;
+  background: linear-gradient(135deg, #f8faff 0%, #eff4ff 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brandLogo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(135deg, #155eef 0%, #0040c1 100%);
+  -webkit-text-fill-color: transparent;
+}
+
+.closeDrawer {
+  display: none;
+  border: none;
+  background: transparent;
+  color: #475467;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+/* ===========================
+   NAVIGATION
+=========================== */
+
+.sidebarNav {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  overflow-y: auto;
+}
+
+.menuItem {
+  border: none;
+  background: transparent;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  color: #475467;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: all 0.2s ease;
+}
+
+.menuItem:hover {
+  background: #eff4ff;
+  color: #155eef;
+  transform: translateX(2px);
+}
+
+.active {
+  background: linear-gradient(135deg, #155eef 0%, #004eeb 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(21, 94, 239, 0.28);
+}
+
+.active:hover {
+  background: linear-gradient(135deg, #155eef 0%, #004eeb 100%);
+  color: #ffffff;
+  transform: none;
+}
+
+/* ===========================
+   MOBILE TOPBAR
+=========================== */
+
+.topBar {
+  display: none;
+  background: #ffffff;
+  padding: 1rem;
+  border-bottom: 1px solid #dbe6fe;
+  align-items: center;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.hamburgerBtn {
+  border: none;
+  background: #eff4ff;
+  color: #155eef;
+  border-radius: 8px;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  font-size: 1.3rem;
+}
+
+.brandTitle {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandTitle strong {
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.brandTitle span {
+  color: #155eef;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ===========================
+   MAIN AREA
+=========================== */
+
+.mainArea {
+  margin-left: 240px;
+  width: calc(100% - 240px);
+  height: 100vh;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* ===========================
+   PAGE HEADER & PROFILE
+=========================== */
+
+.headerRow {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.pageHeader {
+  flex-shrink: 0;
+}
+
+.pageHeader h1 {
+  margin: 0;
+  font-size: 1.95rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.pageHeader p {
+  color: #475467;
+  margin-top: 0.35rem;
+  margin-bottom: 0;
+  font-size: 0.92rem;
+}
+
+.profileWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.avatarBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #155eef 0%, #0040c1 100%);
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border: 2px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(21, 94, 239, 0.28);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.avatarBtn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 20px rgba(21, 94, 239, 0.38);
+}
+
+.profileDropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 215px;
+  background: #ffffff;
+  border: 1px solid #dbe6fe;
+  border-radius: 14px;
+  padding: 0.75rem;
+  box-shadow:
+    0 16px 32px rgba(15, 23, 42, 0.14),
+    0 4px 12px rgba(21, 94, 239, 0.08);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.profileInfo {
+  display: flex;
+  flex-direction: column;
+  padding: 0.25rem 0.4rem;
+}
+
+.profileName {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.profileEmail {
+  font-size: 0.78rem;
+  color: #667085;
+  margin-top: 2px;
+  word-break: break-all;
+}
+
+.dropdownDivider {
+  height: 1px;
+  background-color: #e8effd;
+  margin: 0.2rem 0;
+}
+
+.logoutBtn {
+  width: 100%;
+  background-color: #fef3f2;
+  color: #d92d20;
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.logoutBtn:hover {
+  background-color: #fee4e2;
+}
+
+/* ===========================
+   METRICS
+=========================== */
+
+.metricsGrid {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.metricCard {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #dbe6fe;
+  border-top: 3px solid #b2ccff;
+  padding: 1.05rem 1.15rem;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(21, 94, 239, 0.04);
+  transition: all 0.2s ease;
+}
+
+.metricCard:hover {
+  border-color: #84adff;
+  border-top-color: #155eef;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(21, 94, 239, 0.1);
+}
+
+.metricActive {
+  border: 1px solid #155eef;
+  border-top: 4px solid #155eef;
+  background: linear-gradient(180deg, #eff4ff 0%, #ffffff 100%);
+  box-shadow: 0 8px 22px rgba(21, 94, 239, 0.16);
+}
+
+.metricActive .metricNumber {
+  color: #155eef;
+}
+
+.metricActive .metricName {
+  color: #004eeb;
+  font-weight: 700;
+}
+
+.metricNumber {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.25rem;
+}
+
+.metricName {
+  color: #475467;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+/* ===========================
+   CONTENT AREA
+=========================== */
+
+.contentCard {
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid #dbe6fe;
+  border-radius: 18px;
+  padding: 1.5rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+.contentCard::-webkit-scrollbar {
+  width: 7px;
+}
+
+.contentCard::-webkit-scrollbar-thumb {
+  background: #b2ccff;
+  border-radius: 8px;
+}
+
+.contentCard::-webkit-scrollbar-thumb:hover {
+  background: #84adff;
+}
+
+.contentCard::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ===========================
+   ACTIONS & BUTTONS
+=========================== */
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.emailBtn {
+  background: linear-gradient(135deg, #155eef 0%, #004eeb 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.85rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.emailBtn:hover {
+  background: linear-gradient(135deg, #004eeb 0%, #0040c1 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(21, 94, 239, 0.22);
+}
+
+.emailBtn:active {
+  transform: translateY(0);
+}
+
+.whatsappBtn {
+  background: #12b76a;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.85rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.whatsappBtn:hover {
+  background: #039855;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(18, 183, 106, 0.22);
+}
+
+.whatsappBtn:active {
+  transform: translateY(0);
+}
+
+/* ===========================
+   COMPLAINT SECTION
+=========================== */
+
+.complaintSection {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e8effd;
+}
+
+.complaintSection h4 {
+  margin-bottom: 1rem;
+  color: #0f172a;
+}
+
+.complaintSection textarea {
+  width: 100%;
+  min-height: 140px;
+  border: 1px solid #d0d5dd;
+  border-radius: 12px;
+  padding: 0.9rem;
+  resize: vertical;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.complaintSection textarea:focus {
+  outline: none;
+  border-color: #155eef;
+  box-shadow: 0 0 0 4px rgba(21, 94, 239, 0.14);
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 90;
+}
+
+@media (max-width: 800px) {
+  .appShell {
+    display: block;
+  }
+
+  .topBar {
+    display: flex;
+  }
+
+  .leftSidebar {
+    width: 260px;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+
+  .leftSidebar.open {
+    transform: translateX(0);
+  }
+
+  .closeDrawer {
+    display: block;
+  }
+
+  .mainArea {
+    margin-left: 0;
+    width: 100%;
+    height: calc(100vh - 62px);
+    padding: 1rem;
+  }
+
+  .pageHeader h1 {
+    font-size: 1.5rem;
+  }
+
+  .pageHeader p {
+    font-size: 0.85rem;
+  }
+
+  .metricsGrid {
+    display: flex;
+    overflow-x: auto;
+    gap: 0.75rem;
+    padding-bottom: 0.3rem;
+    scrollbar-width: none;
+  }
+
+  .metricsGrid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .metricCard {
+    min-width: 150px;
+    flex-shrink: 0;
+  }
+
+  .metricNumber {
+    font-size: 1.5rem;
+  }
+
+  .metricName {
+    font-size: 0.85rem;
+  }
+
+  .contentCard {
+    flex: 1;
+    padding: 1rem;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .emailBtn,
+  .whatsappBtn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .pageHeader h1 {
+    font-size: 1.3rem;
+  }
+
+  .metricCard {
+    min-width: 140px;
+  }
+
+  .metricNumber {
+    font-size: 1.3rem;
+  }
+}
