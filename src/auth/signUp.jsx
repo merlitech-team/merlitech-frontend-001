@@ -4,6 +4,31 @@ import { setCash } from '../student/cashe';
 import styles from './signup.module.css';
 import { apiReq } from '../student/toBackend/api';
 
+// Helper to turn technical/server errors into user-friendly messages
+function getFriendlyError(response, fallbackMsg) {
+    if (response.status === 0) {
+        return "Unable to reach the server. Please check your internet connection and try again.";
+    }
+    if (response.status >= 500) {
+        return "Our server is having a temporary issue. Please try again in a moment.";
+    }
+
+    const rawMsg =
+        response.data?.error ||
+        response.data?.err ||
+        response.data?.message ||
+        "";
+
+    // Catch technical database/Mongoose words even if returned with a 400 status
+    const isTechnical = /buffering|timed out|mongoose|mongodb|econnrefused|syntaxerror|typeerror|cast to/i.test(rawMsg);
+
+    if (!rawMsg || isTechnical) {
+        return fallbackMsg;
+    }
+
+    return rawMsg;
+}
+
 export default function Signup({ yathekaAuth }) {
     const [fullName, setFullName] = useState('');
     const [email, setEmail] = useState('');
@@ -46,25 +71,20 @@ export default function Signup({ yathekaAuth }) {
         });
         setLoading(false);
 
-        setFullName('');
-        setEmail('');
-        setPassword('');
-        setConfirmPassword('');
-
         if (response.success) {
-            // Switch to 6-digit verification code step
+            setFullName('');
+            setEmail('');
+            setPassword('');
+            setConfirmPassword('');
             setPendingEmail(response.data?.email || submittedEmail);
             setStep('verify');
         } else {
-            const errorMsg =
-                response.data?.error ||
-                response.data?.err ||
-                response.data?.message ||
-                response.errorTxt ||
-                response.err ||
-                "Registration failed. Please try again.";
-
-            setErrorMessage(errorMsg);
+            // Keep name and email filled in so the user doesn't have to retype everything
+            setPassword('');
+            setConfirmPassword('');
+            setErrorMessage(
+                getFriendlyError(response, "Registration failed. Please try again.")
+            );
         }
     };
 
@@ -95,7 +115,7 @@ export default function Signup({ yathekaAuth }) {
             navigate("/");
         } else {
             setErrorMessage(
-                response.data?.error || "Invalid or expired verification code"
+                getFriendlyError(response, "Invalid or expired verification code.")
             );
         }
     };
@@ -215,11 +235,10 @@ export default function Signup({ yathekaAuth }) {
                             </div>
                         )}
 
-                        <label className={styles.labels}>6-Digit Verification Code</label>
+                        <label className={styles.labels}>Verification Code</label>
                         <input
                             className={styles.inputs}
                             type="text"
-                            inputMode="numeric"
                             maxLength={6}
                             placeholder="123456"
                             value={code}
@@ -227,30 +246,12 @@ export default function Signup({ yathekaAuth }) {
                                 setCode(e.target.value);
                                 if (errorMessage) setErrorMessage('');
                             }}
-                            style={{ textAlign: 'center', letterSpacing: '6px', fontSize: '1.25rem', fontWeight: '700' }}
                             required
                         />
 
                         <button className={styles.submitbtn} type="submit" disabled={loading}>
-                            {loading ? 'Verifying...' : 'Verify & Continue'}
+                            {loading ? 'Verifying...' : 'Verify Email'}
                         </button>
-
-                        <p className={styles.signUpText}>
-                            Entered the wrong email?{' '}
-                            <button
-                                type="button"
-                                className={styles.link}
-                                onClick={() => {
-                                    setStep('form');
-                                    setCode('');
-                                    setCode('');
-                                    setErrorMessage('');
-                                }}
-                                style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
-                            >
-                                Go back
-                            </button>
-                        </p>
                     </form>
                 )}
             </div>

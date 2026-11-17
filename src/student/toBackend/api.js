@@ -1,4 +1,4 @@
-const api_url="http://localhost:3000";
+const api_url="https://merlitech-backend-001.onrender.com";
 
 export async function apiReq(path,options={}) {
     try{
