@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { setCash } from '../student/cashe';
-import styles from './signup.module.css';
+import styles from './login.module.css';
 import { apiReq } from '../student/toBackend/api';
 
 export default function Login({ yathekaAuth }) {
