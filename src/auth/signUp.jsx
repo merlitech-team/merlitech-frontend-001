@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { setCash } from '../student/cashe';
-import styles from './signup.module.css';
+import styles from './signUp.module.css';
 import { apiReq } from '../student/toBackend/api';
 
 // Helper to turn technical/server errors into user-friendly messages
