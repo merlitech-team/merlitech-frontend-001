@@ -126,7 +126,7 @@ export default function Signup({ yathekaAuth }) {
                 {step === 'form' ? (
                     <form className={styles.formContainer} onSubmit={tapangaSubmit}>
                         <h1 className={styles.heading1}>Create Account</h1>
-                        <h2 className={styles.heading2}>Get started with your free account</h2>
+                        <h2 className={styles.heading2}>Get started with your account</h2>
 
                         {errorMessage && (
                             <div

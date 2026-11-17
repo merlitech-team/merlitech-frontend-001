@@ -209,8 +209,8 @@ export default function Login({ yathekaAuth }) {
                 {/* STEP 1: LOGIN FORM */}
                 {step === 'form' && (
                     <form className={styles.formContainer} onSubmit={tryLoging}>
-                        <h1 className={styles.heading1}>MERLITECH PORTAL</h1>
-                        <h2 className={styles.heading2}>Sign in to start your session</h2>
+                        <h1 className={styles.heading1}>MERLITECH  PORTAL</h1>
+                        <h2 className={styles.heading2}>Trust The Process</h2>
 
                         {errorBanner}
                         {successBanner}
