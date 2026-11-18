@@ -9,15 +9,18 @@ export default function Students({ onCountChange }) {
   const [deletingId, setDeletingId] = useState(null);
   const [updatingId, setUpdatingId] = useState(null);
 
-  const getAuthHedaz = () => {
-   
-    const token ="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZjQyNDMyY2U4OWQ3ZDUyMTcyZDk2YSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NDM4NTA2MSwiZXhwIjoxNzk0NDcxNDYxfQ.C4yxF39WCqxubJ2CY7MH56CX8SoKm6U_nFj-dGUDWQo"
-      
-    return {
+  function getAuthHedaz() {
+    const user = getCash('user');
+    const headers = {
       'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
     };
-  };
+
+    if (user?.token) {
+      headers.Authorization = `Bearer ${user.token}`;
+    }
+
+    return headers;
+  }
 
   
   useEffect(() => {

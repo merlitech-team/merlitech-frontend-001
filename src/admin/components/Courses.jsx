@@ -14,15 +14,16 @@ export default function Courses({ onCountChange }) {
   const [title, setTitle] = useState('');
   const [courseCode, setCourseCode] = useState('');
   const [description, setDescription] = useState('');
-
-  const getAuthHedaz = () => {
-    const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZjAzMTcyNmI5MWFjZGI0MmNlZDdlMiIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc5NDI5ODkzNSwiZXhwIjoxNzk0Mzg1MzM1fQ.P9aNID_E_JhpKoKacVw6Geikv_WdZ1p_J5eVvw8wlVA"; //getCash('token', '') || getCash('user', {})?.token || '';
-    return {
-      'Content-Type': 'application/json',
-      ...(token && { Authorization: `Bearer ${token}` }),
-    };
-  };
-
+    function getAuthHedaz() {
+      const user = getCash('user');
+      const headers = {
+        'Content-Type': 'application/json',
+      };
+      if (user?.token) {
+        headers.Authorization = `Bearer ${user.token}`;
+      }
+      return headers;
+    }
   // awa aziwerenga ma course after any change
   useEffect(() => {
     onCountChange?.(courses.length);
