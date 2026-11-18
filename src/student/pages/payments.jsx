@@ -31,8 +31,13 @@ export default function Payment() {
       setLoading(false);
     }
   }
-
-  const totalAmount = courseCount * 10000;
+  let totalAmount=0;
+  if(courseCount==0){
+      totalAmount = "3000, reg fee";
+  }else{
+    totalAmount = courseCount * 10000;
+  }
+    
 
   function sendPaymentEmail() {
     const subject = 'Course Payment Notification';

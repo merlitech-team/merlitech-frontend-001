@@ -8,10 +8,10 @@ export default function Akodee() {
 
       <div className={styles.bannerContent}>
         <span className={styles.clubBadge}>
-          MERLITeCH DEVELOPER COMMUNITY
+          MERLITeCH DEVELOPER COMMUNITY (AKODII)
         </span>
 
-        <h1>WELCOME TO AKoDeE club</h1>
+        <h1>WELCOME TO AKoDiI club</h1>
 
         <p className={styles.inspirationText}>
           Every great application, system, and breakthrough starts with a single line of code.
