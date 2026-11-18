@@ -1,6 +1,4 @@
-/* ===========================
-   UNPAID LOCK BANNER OVERLAY
-=========================== */
+
 
 .paymentLockOverlay {
   position: fixed;
@@ -74,10 +72,10 @@
     "Inter", "Segoe UI", Roboto, sans-serif;
 }
 
-/* ===========================
-   SIDEBAR
-=========================== */
+/*
+   left SIDEBAR
 
+*/
 .leftSidebar {
   position: fixed;
   top: 0;
@@ -105,9 +103,9 @@
   font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.01em;
-  background: linear-gradient(135deg, #155eef 0%, #0040c1 100%);
-  -webkit-text-fill-color: transparent;
+  color: #155eef;
 }
+
 
 .closeDrawer {
   display: none;
