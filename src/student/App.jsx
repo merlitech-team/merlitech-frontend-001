@@ -181,7 +181,7 @@ export default function App({ user: propUser, onLogout }) {
         <div className={styles.headerRow}>
           <div className={styles.pageHeader}>
             <h1>Student Dashboard</h1>
-            <p>Welcome Back To MERLITeCH {user?.name || "Student"}</p>
+            <p>Welcome Back To MERLITeCH</p>
           </div>
 
           {/* TOP-RIGHT PROFILE AVATAR & DROPDOWN (Always above payment overlay) */}
