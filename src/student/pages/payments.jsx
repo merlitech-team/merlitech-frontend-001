@@ -89,7 +89,7 @@ Complaint:
 ${complaint}
 `;
 
-    window.location.href = `mailto:payments@merlitech.com?subject=${encodeURIComponent(
+    window.location.href = `mailto:merlitech.jb@gmail.com?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(body)}`;
   }
@@ -112,7 +112,7 @@ ${complaint}
 `;
 
     window.open(
-      `https://wa.me/265991234567?text=${encodeURIComponent(message)}`,
+      `https://wa.me/265986416261?text=${encodeURIComponent(message)}`,
       '_blank'
     );
   }
@@ -133,12 +133,12 @@ ${complaint}
 
         <div className={styles.detailRow}>
           <span>Account Name</span>
-          <strong>MerliTech Training</strong>
+          <strong>Edwin Kachere</strong>
         </div>
 
         <div className={styles.detailRow}>
           <span>Account Number</span>
-          <strong>1234567890</strong>
+          <strong>1013275293</strong>
         </div>
 
         <div className={styles.detailRow}>
