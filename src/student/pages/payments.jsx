@@ -35,7 +35,7 @@ export default function Payment() {
   if(courseCount==0){
       totalAmount = "3000, reg fee";
   }else{
-    totalAmount = courseCount * 10000;
+      totalAmount = courseCount * 10000;
   }
     
 
