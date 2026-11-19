@@ -7,10 +7,10 @@ import { apiReq } from '../student/toBackend/api';
 // Helper to turn technical/server errors into user-friendly messages
 function getFriendlyError(response, fallbackMsg) {
     if (response.status === 0) {
-        return "Unable to reach the server. Please check your internet connection and try again.";
+        return "Connection failed, Please check your internet connection and try again.";
     }
     if (response.status >= 500) {
-        return "Our server is having a temporary issue. Please try again in a moment.";
+        return "Connection failed, try again later.";
     }
 
     const rawMsg =
