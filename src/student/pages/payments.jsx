@@ -10,11 +10,9 @@ export default function Payment() {
   const [loading, setLoading] = useState(true);
   const [paying, setPaying] = useState(false);
 
-  const [paymentInfo, setPaymentInfo] =
-    useState(null);
+  const [paymentInfo, setPaymentInfo] = useState(null);
 
-  const [complaint, setComplaint] =
-    useState('');
+  const [complaint, setComplaint] =useState('');
 
   useEffect(() => {
     loadData();
@@ -24,8 +22,7 @@ export default function Payment() {
     try {
       setLoading(true);
 
-      const res =
-        await getPaymentInfo();
+      const res = await getPaymentInfo();
 
       if (res.success) {
         setPaymentInfo(res.data);
