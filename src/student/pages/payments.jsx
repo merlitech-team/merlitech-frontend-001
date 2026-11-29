@@ -1,124 +1,154 @@
 import React, { useEffect, useState } from 'react';
 import styles from './payment.module.css';
-import { fetchCourses } from '../toBackE/lesFromBE';
-import { getCash } from '../cashe';
+
+import {
+  getPaymentInfo,
+  startPayment,
+} from '../toBackE/payFromBE';
 
 export default function Payment() {
-  const [loading, setLoading] = useState(false);
-  const [courseCount, setCourseCount] = useState(0);
-  const [complaint, setComplaint] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [paying, setPaying] = useState(false);
 
-  const user = getCash('user');
+  const [paymentInfo, setPaymentInfo] =
+    useState(null);
+
+  const [complaint, setComplaint] =
+    useState('');
 
   useEffect(() => {
     loadData();
   }, []);
 
   async function loadData() {
-    setLoading(true);
-
     try {
-      const response = await fetchCourses(true);
+      setLoading(true);
 
-      if (response.success) {
-        const enrolledCourses = Array.isArray(response.data)
-          ? response.data
-          : [];
+      const res =
+        await getPaymentInfo();
 
-        setCourseCount(enrolledCourses.length);
+      if (res.success) {
+        setPaymentInfo(res.data);
       }
+    } catch (err) {
+      console.error(err);
     } finally {
       setLoading(false);
     }
   }
-  let totalAmount=0;
-  if(courseCount==0){
-      totalAmount = "3000, reg fee";
-  }else{
-      totalAmount = courseCount * 10000;
-  }
-    
 
-  function sendPaymentEmail() {
-    const subject = 'Course Payment Notification';
+  async function handlePayment() {
+    try {
+      if (!paymentInfo) return;
 
-    const body = `
-Student Name: ${user?.name || ''}
-Student Email: ${user?.email || ''}
-Courses Enrolled: ${courseCount}
-Amount Overdue: MWK ${totalAmount.toLocaleString()}
-Transaction Reference:
-`;
+      setPaying(true);
 
-    window.location.href = `mailto:merlitech.jb@gmail.com?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
-  }
+       const response =
+          await startPayment(
+            paymentInfo.totalAmount
+          );
 
-  function sendPaymentWhatsApp() {
-    const message = `
-PAYMENT NOTIFICATION
+        console.log(
+          'START PAYMENT RESPONSE:',
+          response
+        );
 
-Student Name: ${user?.name || ''}
-Student Email: ${user?.email || ''}
-Courses Enrolled: ${courseCount}
-Amount Overdue: MWK ${totalAmount.toLocaleString()}
-Transaction Reference:
-`;
+      if (!response.success) {
+        alert(
+          response.message ||
+            'Failed to initialize payment'
+        );
+        return;
+      }
 
-    window.open(
-      `https://wa.me/0986416261?text=${encodeURIComponent(message)}`,
-      '_blank'
-    );
+      console.log(
+        'Payment Response:',
+        response
+      );
+
+      const checkoutUrl =
+        response.paymentData?.checkout_url ||
+        response.paymentData?.data
+          ?.checkout_url ||
+        response.paymentData
+          ?.authorization_url ||
+        response.paymentData?.data
+          ?.authorization_url;
+
+      if (!checkoutUrl) {
+        alert(
+          'Checkout URL not received'
+        );
+
+        return;
+      }
+
+      window.location.href =
+        checkoutUrl;
+    } catch (err) {
+      console.error(err);
+
+      alert('Unable to start payment');
+    } finally {
+      setPaying(false);
+    }
   }
 
   function sendComplaintEmail() {
     if (!complaint.trim()) {
-      alert('Please enter a complaint first.');
+      alert(
+        'Please enter a complaint.'
+      );
       return;
     }
 
-    const subject = 'Student Complaint';
-
-    const body = `
-Student Name: ${user?.name || ''}
-Student Email: ${user?.email || ''}
-Courses Enrolled: ${courseCount}
-
-Complaint:
-${complaint}
+    const subject =
+        'Student Complaint';
+        const body = `
+        Student Name:
+        ${paymentInfo?.name || ''}
+        Student Email:
+        ${paymentInfo?.email || ''}
+        Complaint:
+        ${complaint}
 `;
 
-    window.location.href = `mailto:merlitech.jb@gmail.com?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
+    window.location.href =
+      `mailto:merlitech.jb@gmail.com?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(body)}`;
   }
 
   function sendComplaintWhatsApp() {
     if (!complaint.trim()) {
-      alert('Please enter a complaint first.');
+      alert(
+        'Please enter a complaint.'
+      );
       return;
     }
 
     const message = `
-STUDENT COMPLAINT
-
-Student Name: ${user?.name || ''}
-Student Email: ${user?.email || ''}
-Courses Enrolled: ${courseCount}
-
-Complaint:
-${complaint}
-`;
+            STUDENT COMPLAINT
+            Student Name:
+            ${paymentInfo?.name || ''}
+            Student Email: ${paymentInfo?.email || ''}
+            Complaint: ${complaint}
+            `;
 
     window.open(
-      `https://wa.me/265986416261?text=${encodeURIComponent(message)}`,
+      `https://wa.me/265986416261?text=${encodeURIComponent(
+        message
+      )}`,
       '_blank'
     );
   }
 
   if (loading) {
-    return <div className={styles.loading}>Loading...</div>;
+    return (
+      <div className={styles.loading}>
+        Loading...
+      </div>
+    );
   }
 
   return (
@@ -127,81 +157,89 @@ ${complaint}
         <h2>Payment Information</h2>
 
         <div className={styles.detailRow}>
-          <span>Bank Name</span>
-          <strong>National Bank</strong>
+          <span>Student</span>
+          <strong>
+            {paymentInfo?.name}
+          </strong>
         </div>
 
         <div className={styles.detailRow}>
-          <span>Account Name</span>
-          <strong>Edwin Kachere</strong>
+          <span>Email</span>
+          <strong>
+            {paymentInfo?.email}
+          </strong>
         </div>
 
         <div className={styles.detailRow}>
-          <span>Account Number</span>
-          <strong>1013275293</strong>
+          <span>
+            Courses Enrolled
+          </span>
+          <strong>
+            {paymentInfo?.courseCount}
+          </strong>
         </div>
 
         <div className={styles.detailRow}>
-          <span>Airtel Money</span>
-          <strong>0986416261</strong>
-        </div>
-
-        <div className={styles.detailRow}>
-          <span>TNM Mpamba</span>
-          <strong>0894943540</strong>
-        </div>
-
-        <div className={styles.detailRow}>
-          <span>Courses Enrolled</span>
-          <strong>{courseCount}</strong>
-        </div>
-
-        <div className={styles.detailRow}>
-          <span>Fee Per Course</span>
-          <strong>MWK 10,000</strong>
+          <span>
+            Fee Per Course
+          </span>
+          <strong>
+            MWK 10,000
+          </strong>
         </div>
 
         <div className={styles.totalRow}>
-          TOTAL OVERDUE: MWK {totalAmount.toLocaleString()}
+          TOTAL DUE: MWK{' '}
+          {paymentInfo?.totalAmount?.toLocaleString()}
         </div>
 
         <div className={styles.actions}>
           <button
-            className={styles.emailBtn}
-            onClick={sendPaymentEmail}
+            className={styles.payBtn}
+            onClick={handlePayment}
+            disabled={paying}
           >
-            Send Via Email
-          </button>
-
-          <button
-            className={styles.whatsappBtn}
-            onClick={sendPaymentWhatsApp}
-          >
-            Send Via WhatsApp
+            {paying
+              ? 'Starting Payment...'
+              : `Pay Now - MWK ${paymentInfo?.totalAmount?.toLocaleString()}`}
           </button>
         </div>
       </div>
 
       <div className={styles.complaintCard}>
-        <h3>Complaint / Support</h3>
+        <h3>
+          Complaint / Support
+        </h3>
 
         <textarea
           value={complaint}
-          onChange={e => setComplaint(e.target.value)}
+          onChange={e =>
+            setComplaint(
+              e.target.value
+            )
+          }
           placeholder="Describe your issue here..."
         />
 
         <div className={styles.actions}>
           <button
-            className={styles.emailBtn}
-            onClick={sendComplaintEmail}
+            className={
+              styles.emailBtn
+            }
+            onClick={
+              sendComplaintEmail
+            }
           >
             Email Complaint
           </button>
 
           <button
-            className={styles.whatsappBtn}
-            onClick={sendComplaintWhatsApp}
+            className={
+              styles.whatsappBtn
+            }
+            onClick={
+              sendComplaintWhatsApp
+            }
           >
             WhatsApp Complaint
           </button>

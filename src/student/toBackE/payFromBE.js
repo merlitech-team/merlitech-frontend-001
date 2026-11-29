@@ -15,12 +15,9 @@ function getAuthHeaders() {
   return headers;
 }
 
-/* -----------------------------
-   FETCH COURSES
------------------------------ */
 
-export async function fetchCourses() {
-  const cached = getCash('courses');
+export async function fetchEnrolledCourses() {
+  const cached = getCash('enrolledCourses');
 
   if (
     Array.isArray(cached) &&
@@ -32,8 +29,7 @@ export async function fetchCourses() {
     };
   }
 
-  const res = await apiReq(
-    '/merlitech/courses',
+  const res = await apiReq( '/merlitech/enrolledCourses',
     {
       method: 'GET',
       headers: getAuthHeaders(),
@@ -45,7 +41,10 @@ export async function fetchCourses() {
       ? res.data
       : res.data?.courses || [];
 
-    setCash('courses', list);
+    setCash(
+      'enrolledCourses',
+      list
+    );
 
     return {
       success: true,
@@ -56,20 +55,29 @@ export async function fetchCourses() {
   return res;
 }
 
-/* -----------------------------
-   PAYMENT INFO
------------------------------ */
+
 
 export async function getPaymentInfo() {
   try {
     const user = getCash('user');
 
-    const courses =
-      user?.courses || [];
+    const coursesRes =await fetchEnrolledCourses();
 
-    const courseCount =
-      courses.length;
+    const enrolledCourses =
+      coursesRes?.success
+        ? coursesRes.data
+        : [];
 
+    const courseCount =enrolledCourses.length;
+
+    let totalAmount;
+    if(courseCount==0){
+      totalAmount= '2000 reg fee';
+    }else if(courseCount==1){
+      totalAmount= 10000;
+    }else{
+      totalAmount= 10000*courseCount/0.8;
+    }
     return {
       success: true,
       data: {
@@ -83,8 +91,7 @@ export async function getPaymentInfo() {
 
         courseCount,
 
-        totalAmount:
-          courseCount * 10000,
+        totalAmount,
       },
     };
   } catch (error) {
@@ -93,4 +100,19 @@ export async function getPaymentInfo() {
       error: error.message,
     };
   }
+}
+
+export async function startPayment(
+  amount
+) {
+  return await apiReq(
+    '/merlitech/payments/start',
+    {
+      method: 'POST',
+      headers: getAuthHeaders(),
+      body: JSON.stringify({
+        amount,
+      }),
+    }
+  );
 }

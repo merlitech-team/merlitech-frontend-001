@@ -99,6 +99,27 @@
   padding: 2rem;
   text-align: center;
 }
+.payBtn {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 1rem;
+  background: #155eef;
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.payBtn:hover {
+  background: #004eeb;
+}
+
+.payBtn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
 
 @media (max-width: 768px) {
   .detailRow {
