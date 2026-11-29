@@ -76,7 +76,7 @@ export async function getPaymentInfo() {
     }else if(courseCount==1){
       totalAmount= 10000;
     }else{
-      totalAmount= 10000*courseCount/0.8;
+      totalAmount= 10000*courseCount*0.8;
     }
     return {
       success: true,
