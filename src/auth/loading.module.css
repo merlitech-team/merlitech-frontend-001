@@ -8,22 +8,18 @@ body{
 .loadingContainer {
   position: fixed;
   inset: 0;
-
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-
   background: #ffffff;
   z-index: 9999;
 }
 
 .spinnerWrapper {
   position: relative;
-
   width: 160px;
   height: 160px;
-
   display: flex;
   justify-content: center;
   align-items: center;
@@ -31,31 +27,23 @@ body{
 
 .spinner {
   position: absolute;
-
   width: 160px;
   height: 160px;
-
   border: 6px solid rgba(37, 99, 235, 0.15);
   border-top: 6px solid #2563eb;
   border-right: 6px solid #2563eb;
-
   border-radius: 50%;
-
   animation: spin 1s linear infinite;
 }
 
 .logo {
   width: 82px;
   height: 82px;
-
   object-fit: contain;
-
   z-index: 2;
 }
-
 .loadingText {
   margin-top: 35px;
-
   display: flex;
   justify-content: center;
   align-items: center;
