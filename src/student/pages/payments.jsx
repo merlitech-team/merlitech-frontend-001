@@ -11,8 +11,9 @@ export default function Payment() {
   const [paying, setPaying] = useState(false);
 
   const [paymentInfo, setPaymentInfo] = useState(null);
-
-  const [complaint, setComplaint] =useState('');
+  const [complaint, setComplaint] = useState('');
+  const [amount, setAmount] = useState('');
+  const [amountError, setAmountError] = useState('');
 
   useEffect(() => {
     loadData();
@@ -38,30 +39,45 @@ export default function Payment() {
     try {
       if (!paymentInfo) return;
 
-      setPaying(true);
+      const enteredAmount = Number(amount);
+      const requiredAmount = Number(
+        paymentInfo.totalAmount
+      );
 
-       const response =
-          await startPayment(
-            paymentInfo.totalAmount
-          );
-
-        console.log(
-          'START PAYMENT RESPONSE:',
-          response
-        );
-
-      if (!response.success) {
-        alert(
-          response.message ||
-            'Failed to initialize payment'
+      if (!enteredAmount || enteredAmount <= 0) {
+        setAmountError(
+          'Please enter a valid amount.'
         );
         return;
       }
 
+      if (enteredAmount !== requiredAmount) {
+        setAmountError(
+          `Please enter the full amount of MWK ${requiredAmount.toLocaleString()}`
+        );
+        return;
+      }
+
+      setAmountError('');
+      setPaying(true);
+
+      const response =
+        await startPayment(
+          enteredAmount
+        );
+
       console.log(
-        'Payment Response:',
+        'START PAYMENT RESPONSE:',
         response
       );
+
+      if (!response.success) {
+        alert(
+          response?.data?.message ||
+            'Failed to initialize payment'
+        );
+        return;
+      }
 
       const checkoutUrl =
         response.paymentData?.checkout_url ||
@@ -76,7 +92,6 @@ export default function Payment() {
         alert(
           'Checkout URL not received'
         );
-
         return;
       }
 
@@ -84,7 +99,6 @@ export default function Payment() {
         checkoutUrl;
     } catch (err) {
       console.error(err);
-
       alert('Unable to start payment');
     } finally {
       setPaying(false);
@@ -100,20 +114,25 @@ export default function Payment() {
     }
 
     const subject =
-        'Student Complaint';
-        const body = `
-        Student Name:
-        ${paymentInfo?.name || ''}
-        Student Email:
-        ${paymentInfo?.email || ''}
-        Complaint:
-        ${complaint}
+      'Student Complaint';
+
+    const body = `
+Student Name:
+${paymentInfo?.name || ''}
+
+Student Email:
+${paymentInfo?.email || ''}
+
+Complaint:
+${complaint}
 `;
 
     window.location.href =
       `mailto:merlitech.jb@gmail.com?subject=${encodeURIComponent(
         subject
-      )}&body=${encodeURIComponent(body)}`;
+      )}&body=${encodeURIComponent(
+        body
+      )}`;
   }
 
   function sendComplaintWhatsApp() {
@@ -125,12 +144,17 @@ export default function Payment() {
     }
 
     const message = `
-            STUDENT COMPLAINT
-            Student Name:
-            ${paymentInfo?.name || ''}
-            Student Email: ${paymentInfo?.email || ''}
-            Complaint: ${complaint}
-            `;
+STUDENT COMPLAINT
+
+Student Name:
+${paymentInfo?.name || ''}
+
+Student Email:
+${paymentInfo?.email || ''}
+
+Complaint:
+${complaint}
+`;
 
     window.open(
       `https://wa.me/265986416261?text=${encodeURIComponent(
@@ -151,7 +175,9 @@ export default function Payment() {
   return (
     <div className={styles.paymentPage}>
       <div className={styles.paymentCard}>
-        <h2>Payment Information</h2>
+        <h2>
+          Payment Information
+        </h2>
 
         <div className={styles.detailRow}>
           <span>Student</span>
@@ -172,7 +198,9 @@ export default function Payment() {
             Courses Enrolled
           </span>
           <strong>
-            {paymentInfo?.courseCount}
+            {
+              paymentInfo?.courseCount
+            }
           </strong>
         </div>
 
@@ -187,7 +215,50 @@ export default function Payment() {
 
         <div className={styles.totalRow}>
           TOTAL DUE: MWK{' '}
-          {paymentInfo?.totalAmount?.toLocaleString()}
+          {Number(
+            paymentInfo?.totalAmount || 0
+          ).toLocaleString()}
+        </div>
+
+        <div
+          style={{
+            marginTop: '20px',
+          }}
+        >
+          <label>
+            Enter Payment Amount
+          </label>
+
+          <input
+            type="number"
+            value={amount}
+            onChange={(e) => {
+              setAmount(
+                e.target.value
+              );
+              setAmountError('');
+            }}
+            placeholder={`Enter MWK ${Number(
+              paymentInfo?.totalAmount || 0
+            ).toLocaleString()}`}
+            style={{
+              width: '100%',
+              padding: '12px',
+              marginTop: '8px',
+              borderRadius: '8px',
+            }}
+          />
+
+          {amountError && (
+            <p
+              style={{
+                color: 'red',
+                marginTop: '8px',
+              }}
+            >
+              {amountError}
+            </p>
+          )}
         </div>
 
         <div className={styles.actions}>
@@ -198,19 +269,23 @@ export default function Payment() {
           >
             {paying
               ? 'Starting Payment...'
-              : `Pay Now - MWK ${paymentInfo?.totalAmount?.toLocaleString()}`}
+              : 'Pay Now'}
           </button>
         </div>
       </div>
 
-      <div className={styles.complaintCard}>
+      <div
+        className={
+          styles.complaintCard
+        }
+      >
         <h3>
           Complaint / Support
         </h3>
 
         <textarea
           value={complaint}
-          onChange={e =>
+          onChange={(e) =>
             setComplaint(
               e.target.value
             )

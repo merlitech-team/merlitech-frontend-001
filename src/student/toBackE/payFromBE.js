@@ -15,7 +15,6 @@ function getAuthHeaders() {
   return headers;
 }
 
-
 export async function fetchEnrolledCourses() {
   const cached = getCash('enrolledCourses');
 
@@ -55,8 +54,6 @@ export async function fetchEnrolledCourses() {
   return res;
 }
 
-
-
 export async function getPaymentInfo() {
   try {
     const user = getCash('user');
@@ -72,7 +69,7 @@ export async function getPaymentInfo() {
 
     let totalAmount;
     if(courseCount==0){
-      totalAmount= '2000 reg fee';
+      totalAmount= 2000;
     }else if(courseCount==1){
       totalAmount= 10000;
     }else{
