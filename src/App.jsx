@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { getCash, setCash } from './student/cashe';
 
-// ⚠️ Match exact capitalization of your files inside src/auth/
+import LoadingP from './auth/loadingP';
 import Login from './auth/login';
 import Signup from './auth/signUp';
 
@@ -54,6 +54,12 @@ export default function App() {
             )
           }
         />
+        <Route
+            path="/loading"
+            element={
+                <LoadingP />
+            }  
+          />
 
         {/* Protected Home Dashboard (Admin vs Student) */}
         <Route

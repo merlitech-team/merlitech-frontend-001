@@ -1,0 +1,289 @@
+body{
+      background: linear-gradient( 180deg,
+    #f8fbff 0%,
+    #eef6ff 50%,
+    #f8fbff 100%
+  );
+}
+.loadingContainer {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background: #ffffff;
+  z-index: 9999;
+}
+
+.spinnerWrapper {
+  position: relative;
+
+  width: 160px;
+  height: 160px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner {
+  position: absolute;
+
+  width: 160px;
+  height: 160px;
+
+  border: 6px solid rgba(37, 99, 235, 0.15);
+  border-top: 6px solid #2563eb;
+  border-right: 6px solid #2563eb;
+
+  border-radius: 50%;
+
+  animation: spin 1s linear infinite;
+}
+
+.logo {
+  width: 82px;
+  height: 82px;
+
+  object-fit: contain;
+
+  z-index: 2;
+}
+
+.loadingText {
+  margin-top: 35px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 16px;
+}
+
+.dot {
+  color: #94a3b8;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.word {
+  color: #2563eb;
+  font-size: 24px;
+  font-weight: 700;
+
+  opacity: 0.25;
+
+  transition: all 0.4s ease;
+}
+
+.word1 {
+  animation: highlight1 2s infinite;
+}
+
+.word2 {
+  animation: highlight2 2s infinite;
+}
+
+.word3 {
+  animation: highlight3 2s infinite;
+}
+
+@keyframes highlight1 {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+
+  10%,
+  28% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes highlight2 {
+  0%,
+  33% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+
+  43%,
+  61% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+}
+
+@keyframes highlight3 {
+  0%,
+  66% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+
+  76%,
+  94% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  100% {
+    opacity: 0.25;
+    transform: scale(1);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.codeBackground {
+  position: absolute;
+  inset: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.codeBackground span {
+  position: absolute;
+
+  color: rgba(37, 99, 235, 0.1);
+
+  font-weight: 700;
+  white-space: nowrap;
+
+  animation: float3D linear infinite;
+}
+
+/* Random positions & depths */
+
+.codeBackground span:nth-child(1) {
+  left: 5%;
+  top: 80%;
+  font-size: 2rem;
+  animation-duration: 24s;
+}
+
+.codeBackground span:nth-child(2) {
+  left: 20%;
+  top: 90%;
+  font-size: 1rem;
+  animation-duration: 18s;
+}
+
+.codeBackground span:nth-child(3) {
+  left: 35%;
+  top: 75%;
+  font-size: 2.5rem;
+  animation-duration: 28s;
+}
+
+.codeBackground span:nth-child(4) {
+  left: 65%;
+  top: 85%;
+  font-size: 1.2rem;
+  animation-duration: 22s;
+}
+
+.codeBackground span:nth-child(5) {
+  left: 80%;
+  top: 70%;
+  font-size: 2rem;
+  animation-duration: 26s;
+}
+
+.codeBackground span:nth-child(6) {
+  left: 90%;
+  top: 90%;
+  font-size: 1rem;
+  animation-duration: 20s;
+}
+
+.codeBackground span:nth-child(7) {
+  left: 15%;
+  top: 60%;
+  font-size: 1.8rem;
+  animation-duration: 30s;
+}
+
+.codeBackground span:nth-child(8) {
+  left: 45%;
+  top: 95%;
+  font-size: 1.3rem;
+  animation-duration: 18s;
+}
+
+.codeBackground span:nth-child(9) {
+  left: 60%;
+  top: 60%;
+  font-size: 2rem;
+  animation-duration: 25s;
+}
+
+.codeBackground span:nth-child(10) {
+  left: 75%;
+  top: 95%;
+  font-size: 1rem;
+  animation-duration: 16s;
+}
+
+.codeBackground span:nth-child(11) {
+  left: 55%;
+  top: 80%;
+  font-size: 2.2rem;
+  animation-duration: 32s;
+}
+
+.codeBackground span:nth-child(12) {
+  left: 25%;
+  top: 70%;
+  font-size: 1.4rem;
+  animation-duration: 23s;
+}
+
+@keyframes float3D {
+  from {
+    transform:
+      translateY(100px)
+      translateX(0)
+      rotate(0deg)
+      scale(0.8);
+
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  to {
+    transform:
+      translateY(-120vh)
+      translateX(60px)
+      rotate(15deg)
+      scale(1.25);
+
+    opacity: 0;
+  }
+}

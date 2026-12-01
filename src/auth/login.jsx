@@ -10,7 +10,7 @@ export default function Login({ yathekaAuth }) {
     const [errorMessage, setErrorMessage] = useState('');
     const [successMessage, setSuccessMessage] = useState('');
 
-    // 'form' | 'verify' | 'forgot' | 'reset'
+    
     const [step, setStep] = useState('form');
     const [pendingEmail, setPendingEmail] = useState('');
     const [code, setCode] = useState('');
@@ -20,7 +20,7 @@ export default function Login({ yathekaAuth }) {
 
     const navigate = useNavigate();
 
-    // 1. Standard Login
+    
     const tryLoging = async (e) => {
         e.preventDefault();
         setErrorMessage('');
@@ -48,8 +48,11 @@ export default function Login({ yathekaAuth }) {
                 ...response.data.user,
                 token: response.data.token,
             });
+           navigate("/loading");
+
+           setTimeout(() => {
             if (yathekaAuth) yathekaAuth();
-            navigate("/");
+           }, 100);
         } else if (response.data?.requiresVerification) {
             setPendingEmail(response.data.email || submittedEmail);
             setStep('verify');
@@ -65,7 +68,7 @@ export default function Login({ yathekaAuth }) {
         }
     };
 
-    // 2. Verify Unconfirmed Signup Email
+    
     const handleVerifyCode = async (e) => {
         e.preventDefault();
         setErrorMessage('');
@@ -87,8 +90,11 @@ export default function Login({ yathekaAuth }) {
                 ...response.data.user,
                 token: response.data.token,
             });
+           navigate("/loading");
+
+            setTimeout(() => {
             if (yathekaAuth) yathekaAuth();
-            navigate("/");
+            }, 100);
         } else {
             setErrorMessage(
                 response.data?.error || "Invalid or expired verification code"
@@ -96,7 +102,7 @@ export default function Login({ yathekaAuth }) {
         }
     };
 
-    // 3. Request Password Reset Code
+    
     const handleSendResetCode = async (e) => {
         e.preventDefault();
         setErrorMessage('');
@@ -125,7 +131,6 @@ export default function Login({ yathekaAuth }) {
         }
     };
 
-    // 4. Verify Code & Save New Password
     const handleResetPassword = async (e) => {
         e.preventDefault();
         setErrorMessage('');
@@ -206,7 +211,7 @@ export default function Login({ yathekaAuth }) {
     return (
         <div className={styles.pageContainer}>
             <div className={styles.wholeForm}>
-                {/* STEP 1: LOGIN FORM */}
+                {/* apa tikuloga*/}
                 {step === 'form' && (
                     <form className={styles.formContainer} onSubmit={tryLoging}>
                         <h1 className={styles.heading1}>MERLITECH  PORTAL</h1>
@@ -279,7 +284,7 @@ export default function Login({ yathekaAuth }) {
                     </form>
                 )}
 
-                                {/* STEP 2: VERIFY EMAIL OTP */}
+                                {/* STEP 2: kutsimkikiza email  */}
                 {step === 'verify' && (
                     <form className={styles.formContainer} onSubmit={handleVerifyCode}>
                         <h1 className={styles.heading1}>Verify Your Email</h1>

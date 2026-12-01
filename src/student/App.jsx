@@ -36,7 +36,7 @@ export default function App({ user: propUser, onLogout }) {
   );
   const userInitial = (currentUser?.name || 'S').charAt(0).toUpperCase();
 
-  // Check if student has paid (defaults to false until confirmed true)
+ 
   const isPaid = Boolean(currentUser?.isPaid);
 
   const [counts, setCounts] = useState({
@@ -117,7 +117,7 @@ export default function App({ user: propUser, onLogout }) {
 
   return (
     <div className={styles.appShell}>
-      {/* MOBILE TOP BAR */}
+      {/* bar for  small phones */}
       <header className={styles.topBar}>
         <button
           className={styles.hamburgerBtn}
@@ -181,7 +181,7 @@ export default function App({ user: propUser, onLogout }) {
         <div className={styles.headerRow}>
           <div className={styles.pageHeader}>
             <h1>Student Dashboard</h1>
-            <p>Welcome Back To MERLITeCH</p>
+            <p>Welcome Back {currentUser.name}</p>
           </div>
 
           {/* TOP-RIGHT PROFILE AVATAR & DROPDOWN (Always above payment overlay) */}
