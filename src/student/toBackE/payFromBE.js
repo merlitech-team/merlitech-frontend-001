@@ -69,7 +69,7 @@ export async function getPaymentInfo() {
 
     let totalAmount;
     if(courseCount==0){
-      totalAmount= 2000;
+      totalAmount= 200;
     }else if(courseCount==1){
       totalAmount= 10000;
     }else{
