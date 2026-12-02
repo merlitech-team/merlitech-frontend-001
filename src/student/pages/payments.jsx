@@ -61,10 +61,21 @@ export default function Payment() {
       setAmountError('');
       setPaying(true);
 
-      const response =
-        await startPayment(
-          enteredAmount
-        );
+     const response =
+  await startPayment(
+        enteredAmount
+      );
+
+    console.log(
+      "FULL RESPONSE:",
+      JSON.stringify(response, null, 2)
+    );
+
+    console.log(
+      "PAYMENT DATA:",
+      response?.data?.paymentData
+    );
+
 
       console.log(
         'START PAYMENT RESPONSE:',
@@ -79,14 +90,19 @@ export default function Payment() {
         return;
       }
 
-      const checkoutUrl =
-        response.paymentData?.checkout_url ||
-        response.paymentData?.data
-          ?.checkout_url ||
-        response.paymentData
-          ?.authorization_url ||
-        response.paymentData?.data
-          ?.authorization_url;
+    const checkoutUrl =
+        response?.data?.paymentData?.data?.checkout_url ||
+        response?.data?.paymentData?.checkout_url ||
+        response?.data?.paymentData?.data?.authorization_url ||
+        response?.data?.paymentData?.authorization_url;
+
+
+      console.log("response uthenga uja=", response);
+        console.log("response.data  ndi uwu=", response.data);
+        console.log(
+          "response.data.paymentDatahjsxcbn =",
+          response.data?.paymentData
+        );
 
       if (!checkoutUrl) {
         alert(
@@ -117,15 +133,15 @@ export default function Payment() {
       'Student Complaint';
 
     const body = `
-Student Name:
-${paymentInfo?.name || ''}
+        Student Name:
+        ${paymentInfo?.name || ''}
 
-Student Email:
-${paymentInfo?.email || ''}
+        Student Email:
+        ${paymentInfo?.email || ''}
 
-Complaint:
-${complaint}
-`;
+        Complaint:
+        ${complaint}
+        `;
 
     window.location.href =
       `mailto:merlitech.jb@gmail.com?subject=${encodeURIComponent(
