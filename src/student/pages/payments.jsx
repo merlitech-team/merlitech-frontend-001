@@ -51,7 +51,7 @@ export default function Payment() {
         return;
       }
 
-      if (enteredAmount !== requiredAmount) {
+      if (enteredAmount < requiredAmount) {
         setAmountError(
           `Please enter the full amount of MWK ${requiredAmount.toLocaleString()}`
         );
@@ -95,14 +95,6 @@ export default function Payment() {
         response?.data?.paymentData?.checkout_url ||
         response?.data?.paymentData?.data?.authorization_url ||
         response?.data?.paymentData?.authorization_url;
-
-
-      console.log("response uthenga uja=", response);
-        console.log("response.data  ndi uwu=", response.data);
-        console.log(
-          "response.data.paymentDatahjsxcbn =",
-          response.data?.paymentData
-        );
 
       if (!checkoutUrl) {
         alert(
@@ -160,17 +152,14 @@ export default function Payment() {
     }
 
     const message = `
-STUDENT COMPLAINT
-
-Student Name:
-${paymentInfo?.name || ''}
-
-Student Email:
-${paymentInfo?.email || ''}
-
-Complaint:
-${complaint}
-`;
+      STUDENT COMPLAINT
+      Student Name:
+      ${paymentInfo?.name || ''}
+      Student Email:
+      ${paymentInfo?.email || ''}
+      Complaint:
+      ${complaint}
+    `;
 
     window.open(
       `https://wa.me/265986416261?text=${encodeURIComponent(
@@ -222,7 +211,7 @@ ${complaint}
 
         <div className={styles.detailRow}>
           <span>
-            Fee Per Course
+            price per fortnight
           </span>
           <strong>
             MWK 10,000
@@ -236,11 +225,7 @@ ${complaint}
           ).toLocaleString()}
         </div>
 
-        <div
-          style={{
-            marginTop: '20px',
-          }}
-        >
+        <div style={{  marginTop: '20px', }}>
           <label>
             Enter Payment Amount
           </label>
