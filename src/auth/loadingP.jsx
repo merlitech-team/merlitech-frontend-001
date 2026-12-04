@@ -9,7 +9,7 @@ export default function LoadingP() {
   useEffect(() => {
     const timer = setTimeout(() => {
       navigate("/");
-    }, 9500);
+    },6500);
 
     return () => clearTimeout(timer);
   }, [navigate]);

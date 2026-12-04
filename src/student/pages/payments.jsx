@@ -1,10 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import styles from './payment.module.css';
 
-import {
-  getPaymentInfo,
-  startPayment,
-} from '../toBackE/payFromBE';
+import { getPaymentInfo, startPayment,} from '../toBackE/payFromBE';
 
 export default function Payment() {
   const [loading, setLoading] = useState(true);
@@ -38,7 +35,6 @@ export default function Payment() {
   async function handlePayment() {
     try {
       if (!paymentInfo) return;
-
       const enteredAmount = Number(amount);
       const requiredAmount = Number(
         paymentInfo.totalAmount
@@ -61,26 +57,8 @@ export default function Payment() {
       setAmountError('');
       setPaying(true);
 
-     const response =
-  await startPayment(
-        enteredAmount
-      );
+     const response =await startPayment( enteredAmount );
 
-    console.log(
-      "FULL RESPONSE:",
-      JSON.stringify(response, null, 2)
-    );
-
-    console.log(
-      "PAYMENT DATA:",
-      response?.data?.paymentData
-    );
-
-
-      console.log(
-        'START PAYMENT RESPONSE:',
-        response
-      );
 
       if (!response.success) {
         alert(
@@ -96,15 +74,8 @@ export default function Payment() {
         response?.data?.paymentData?.data?.authorization_url ||
         response?.data?.paymentData?.authorization_url;
 
-      if (!checkoutUrl) {
-        alert(
-          'Checkout URL not received'
-        );
-        return;
-      }
-
-      window.location.href =
-        checkoutUrl;
+    if (!checkoutUrl) { return;}
+     window.location.href =checkoutUrl;
     } catch (err) {
       console.error(err);
       alert('Unable to start payment');
@@ -114,26 +85,18 @@ export default function Payment() {
   }
 
   function sendComplaintEmail() {
-    if (!complaint.trim()) {
-      alert(
-        'Please enter a complaint.'
-      );
-      return;
-    }
+    if (!complaint.trim()) { return;}
 
-    const subject =
-      'Student Complaint';
+    const subject ='Student Complaint';
 
     const body = `
         Student Name:
         ${paymentInfo?.name || ''}
-
         Student Email:
         ${paymentInfo?.email || ''}
-
         Complaint:
         ${complaint}
-        `;
+    `;
 
     window.location.href =
       `mailto:merlitech.jb@gmail.com?subject=${encodeURIComponent(
@@ -144,12 +107,7 @@ export default function Payment() {
   }
 
   function sendComplaintWhatsApp() {
-    if (!complaint.trim()) {
-      alert(
-        'Please enter a complaint.'
-      );
-      return;
-    }
+    if (!complaint.trim()) {return;}
 
     const message = `
       STUDENT COMPLAINT
@@ -239,9 +197,7 @@ export default function Payment() {
               );
               setAmountError('');
             }}
-            placeholder={`Enter MWK ${Number(
-              paymentInfo?.totalAmount || 0
-            ).toLocaleString()}`}
+            placeholder={`Enter MWK ${Number(paymentInfo?.totalAmount || 0).toLocaleString()}`}
             style={{
               width: '100%',
               padding: '12px',
